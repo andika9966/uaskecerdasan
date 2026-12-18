@@ -1,4 +1,6 @@
-# SiberSmart AI
+# uaskecerdasan — Web Belajar
+
+## SiberSmart AI
 
 Prototipe pembelajaran adaptif berbasis Laravel 12 dan SQLite. Target Laravel 12 dipilih agar kompatibel dengan PHP 8.2 yang tersedia pada mesin pengembangan. Antarmuka berbahasa Indonesia mencakup beranda, katalog/detail materi, kuis, hasil prediksi, rekomendasi adaptif, riwayat, dashboard guru, dan umpan balik.
 
