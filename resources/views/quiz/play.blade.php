@@ -4,17 +4,19 @@
 <section class="card" style="padding:16px">
     <div class="section-head">
         <strong class="panel-title">Soal {{ $index + 1 }} dari {{ $total }}</strong>
-        <span class="badge" aria-label="Waktu pengerjaan berjalan">
+        <span class="badge quiz-timer-badge" aria-label="Sisa waktu untuk soal ini">
             <span class="material-symbols-outlined" style="font-size:16px">timer</span>
-            <time id="quiz-timer" data-elapsed-seconds="{{ $elapsedSeconds }}" aria-label="Waktu pengerjaan">{{ sprintf('%02d:%02d', intdiv($elapsedSeconds, 60), $elapsedSeconds % 60) }}</time>
+            <span class="small-copy" style="font-weight:700">Sisa</span>
+            <time id="quiz-timer" data-remaining-seconds="{{ $remainingSeconds }}" aria-label="Sisa waktu">{{ sprintf('%02d:%02d', intdiv($remainingSeconds, 60), $remainingSeconds % 60) }}</time>
         </span>
     </div>
     <div class="progress" style="margin-top:13px"><span style="width:{{ (($index + 1) / $total) * 100 }}%"></span></div>
 </section>
 
-<form action="{{ route('quiz.submit') }}" method="POST" style="display:flex;flex-direction:column;gap:12px">
+<form id="quiz-form" action="{{ route('quiz.submit') }}" method="POST" style="display:flex;flex-direction:column;gap:12px">
     @csrf
     <input type="hidden" name="index" value="{{ $index }}">
+    <input type="hidden" id="timer-expired" name="timer_expired" value="0">
     <article class="card">
         <span class="badge {{ $question->topic === 'Mengenali Phishing' ? 'orange' : '' }}">{{ $question->topic }}</span>
         <h1 class="subhead" style="margin-top:12px;line-height:1.55">{{ $question->question }}</h1>
@@ -38,20 +40,31 @@
 <script>
 (() => {
     const timer = document.getElementById('quiz-timer');
-    if (!timer) return;
+    const form = document.getElementById('quiz-form');
+    const expiredInput = document.getElementById('timer-expired');
+    if (!timer || !form || !expiredInput) return;
 
-    const elapsedAtRender = Number(timer.dataset.elapsedSeconds) || 0;
-    const renderTime = () => {
-        const elapsed = elapsedAtRender + Math.floor((Date.now() - startedAt) / 1000);
-        const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
-        const seconds = (elapsed % 60).toString().padStart(2, '0');
-        timer.textContent = `${minutes}:${seconds}`;
-    };
+    const remainingAtRender = Number(timer.dataset.remainingSeconds) || 0;
     const startedAt = Date.now();
+    let submittedOnTimeout = false;
+    const renderCountdown = () => {
+        const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+        const remaining = Math.max(0, remainingAtRender - elapsed);
+        const minutes = Math.floor(remaining / 60).toString().padStart(2, '0');
+        const seconds = (remaining % 60).toString().padStart(2, '0');
+        timer.textContent = `${minutes}:${seconds}`;
+        timer.closest('.quiz-timer-badge')?.classList.toggle('orange', remaining <= 10 && remaining > 0);
 
-    renderTime();
-    window.setInterval(renderTime, 250);
-    document.addEventListener('visibilitychange', renderTime);
+        if (remaining === 0 && !submittedOnTimeout) {
+            submittedOnTimeout = true;
+            expiredInput.value = '1';
+            form.submit();
+        }
+    };
+
+    renderCountdown();
+    window.setInterval(renderCountdown, 250);
+    document.addEventListener('visibilitychange', renderCountdown);
 })();
 </script>
 @endsection

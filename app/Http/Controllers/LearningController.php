@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 class LearningController extends Controller
 {
     public function login(Request $request) { if ($request->session()->has('student_name') && $request->session()->has('student_class')) return redirect()->route('home'); return view('auth.login'); }
-    public function authenticate(Request $request) { $data=$request->validate(['nama'=>['required','string','min:2','max:80'],'kelas'=>['required','string','min:2','max:30']]); $request->session()->regenerate(); $request->session()->forget(['quiz_order','quiz_answers','quiz_started','quiz_name','latest_attempt_id']); $request->session()->put(['student_name'=>trim($data['nama']),'student_class'=>trim($data['kelas'])]); return redirect()->intended(route('home')); }
+    public function authenticate(Request $request) { $data=$request->validate(['nama'=>['required','string','min:2','max:80'],'kelas'=>['required','string','min:2','max:30']]); $request->session()->regenerate(); $request->session()->forget(['quiz_order','quiz_answers','quiz_started','quiz_name','quiz_question_started_at','latest_attempt_id']); $request->session()->put(['student_name'=>trim($data['nama']),'student_class'=>trim($data['kelas'])]); return redirect()->intended(route('home')); }
     public function logout(Request $request) { $request->session()->invalidate(); $request->session()->regenerateToken(); return redirect()->route('login'); }
     public function home(Request $request)
     {
@@ -65,14 +65,21 @@ class LearningController extends Controller
             $request->session()->put('quiz_started', now()->timestamp);
             $request->session()->put('quiz_order', Question::orderBy('id')->pluck('id')->all());
             $request->session()->put('quiz_answers', []);
+            $request->session()->put('quiz_question_started_at', []);
             $request->session()->put('quiz_name', $request->session()->get('student_name'));
         }
         $ids = $request->session()->get('quiz_order', []);
         abort_if(count($ids) === 0, 404, 'Belum ada soal. Jalankan database seeder.');
         $index=max(0,min(count($ids)-1,(int)$request->query('soal',1)-1));
         $question=Question::findOrFail($ids[$index]);
-        $elapsedSeconds = max(0, now()->timestamp - (int) $request->session()->get('quiz_started', now()->timestamp));
-        return view('quiz.play', ['question'=>$question,'index'=>$index,'total'=>count($ids),'selected'=>$request->session()->get("quiz_answers.{$question->id}"),'elapsedSeconds'=>$elapsedSeconds]);
+        $questionStartedAt = $request->session()->get("quiz_question_started_at.{$question->id}");
+        if (!$questionStartedAt) {
+            $questionStartedAt = now()->timestamp;
+            $request->session()->put("quiz_question_started_at.{$question->id}", $questionStartedAt);
+        }
+        $elapsedOnQuestion = max(0, now()->timestamp - (int) $questionStartedAt);
+        $remainingSeconds = max(0, 30 - $elapsedOnQuestion);
+        return view('quiz.play', ['question'=>$question,'index'=>$index,'total'=>count($ids),'selected'=>$request->session()->get("quiz_answers.{$question->id}"),'remainingSeconds'=>$remainingSeconds]);
     }
     public function submit(Request $request, AdaptivePredictionService $predictor)
     {
@@ -81,13 +88,17 @@ class LearningController extends Controller
         $index=max(0,min(count($ids)-1,(int)$request->input('index',0)));
         $question=Question::findOrFail($ids[$index]);
         $answers=$request->session()->get('quiz_answers',[]);
+        $questionStartedAt = (int) $request->session()->get("quiz_question_started_at.{$question->id}", 0);
+        $questionExpired = !$questionStartedAt || now()->timestamp - $questionStartedAt >= 30 || $request->boolean('timer_expired');
         if ($request->input('aksi') === 'sebelumnya' && $index > 0) {
-            if ($request->filled('jawaban') && in_array($request->input('jawaban'), ['A','B','C','D'], true)) $answers[$question->id]=$request->input('jawaban');
+            if (!$questionExpired && $request->filled('jawaban') && in_array($request->input('jawaban'), ['A','B','C','D'], true)) $answers[$question->id]=$request->input('jawaban');
             $request->session()->put('quiz_answers',$answers);
             return redirect()->route('quiz.play',['soal'=>$index]);
         }
-        $data = $request->validate(['jawaban'=>['required','in:A,B,C,D']]);
-        $answers[$question->id]=$data['jawaban'];
+        if (!$questionExpired) {
+            $data = $request->validate(['jawaban'=>['required','in:A,B,C,D']]);
+            $answers[$question->id]=$data['jawaban'];
+        }
         $request->session()->put('quiz_answers',$answers);
         if ($index < count($ids)-1) return redirect()->route('quiz.play',['soal'=>$index+2]);
         $questions = Question::whereIn('id',$ids)->get();
@@ -103,7 +114,7 @@ class LearningController extends Controller
         }
         $attempt = QuizAttempt::create(['student_name'=>$request->session()->get('quiz_name',$request->session()->get('student_name','Siswa')),'student_class'=>$request->session()->get('student_class','VII-A'),'score'=>$score,'duration_seconds'=>$duration,'correct_count'=>$correct,'wrong_count'=>$wrong,'topic_scores'=>$topicScores,'prediction_category'=>$prediction['kategori'],'recommendation'=>$prediction['rekomendasi']]);
         $request->session()->put('latest_attempt_id',$attempt->id);
-        $request->session()->forget(['quiz_order','quiz_started','quiz_name','quiz_answers']);
+        $request->session()->forget(['quiz_order','quiz_started','quiz_name','quiz_answers','quiz_question_started_at']);
         return redirect()->route('hasil');
     }
     public function result(Request $request) { $attempt=QuizAttempt::find($request->session()->get('latest_attempt_id')); return view('pages.result',['attempt'=>$attempt]); }
