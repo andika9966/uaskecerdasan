@@ -123,15 +123,14 @@ class LearningController extends Controller
     public function teacher(Request $request)
     {
         $storedClasses = QuizAttempt::query()->select('student_class')->distinct()->orderBy('student_class')->pluck('student_class');
-        $classes = $storedClasses
-            ->groupBy(fn ($class) => $this->normalizeClassKey($class))
-            ->map(fn ($variants, $key) => [
-                'key' => $key,
-                'label' => $this->formatClassLabel($variants->first()),
-                'values' => $variants->values()->all(),
-            ])
-            ->sortBy('label')
-            ->values();
+        $storedByKey = $storedClasses->groupBy(fn ($class) => $this->normalizeClassKey($class));
+        $classes = collect([
+            ['key' => 'VIIA', 'label' => 'VII-A'],
+            ['key' => 'VIIB', 'label' => 'VII-B'],
+        ])->map(function ($class) use ($storedByKey) {
+            $class['values'] = $storedByKey->get($class['key'], collect())->values()->all();
+            return $class;
+        });
         $classLabelsByValue = [];
         foreach ($classes as $class) {
             foreach ($class['values'] as $value) $classLabelsByValue[$value] = $class['label'];
@@ -140,7 +139,8 @@ class LearningController extends Controller
         $selectedClass = $request->query('kelas');
         if (!is_string($selectedClass) || !$classes->contains(fn ($class) => $class['key'] === $selectedClass)) $selectedClass = null;
 
-        $attemptQuery = QuizAttempt::query();
+        $allowedClassValues = $classes->flatMap(fn ($class) => $class['values'])->all();
+        $attemptQuery = QuizAttempt::query()->whereIn('student_class', $allowedClassValues);
         if ($selectedClass !== null) {
             $selectedGroup = $classes->firstWhere('key', $selectedClass);
             $attemptQuery->whereIn('student_class', $selectedGroup['values']);
@@ -162,18 +162,6 @@ class LearningController extends Controller
     {
         $class = preg_replace('/^kelas\s*/iu', '', trim($class)) ?? trim($class);
         return preg_replace('/[\s_-]+/u', '', mb_strtoupper($class)) ?? mb_strtoupper($class);
-    }
-
-    private function formatClassLabel(string $class): string
-    {
-        $class = preg_replace('/^kelas\s*/iu', '', trim($class)) ?? trim($class);
-        $class = mb_strtoupper($class);
-        $key = $this->normalizeClassKey($class);
-        if (preg_match('/^([IVXLCDM]+)([A-Z][A-Z0-9]*)$/u', $key, $matches) === 1) {
-            return $matches[1].'-'.$matches[2];
-        }
-
-        return trim(preg_replace('/[\s_-]+/u', '-', $class) ?? $class, '-');
     }
     public function feedback(Request $request)
     {
