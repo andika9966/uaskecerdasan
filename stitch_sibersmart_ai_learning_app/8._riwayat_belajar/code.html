@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Belajar — SiberSmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#14284B',
+        'brand-blue': '#2F6FEB',
+        'brand-orange': '#F5A340',
+        'brand-green': '#22A06B',
+        'page-bg': '#F5F8FC',
+        'blue-tint': '#EEF4FF',
+        'blue-tint-border': '#D4E2FC',
+        'orange-tint': '#FFF4E5',
+        'orange-text': '#895200',
+        'green-tint': '#E8F8F0',
+        'green-text': '#005233',
+        'border-subtle': '#E2E8F0',
+        'light-primary': '#245ED1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#001947',
+        'light-secondary': '#14284B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDF0FF',
+        'light-on-secondary-container': '#14284B',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#EFF0FB',
+        'light-on-surface': '#14284B',
+        'light-on-surface-variant': '#5A5E6C',
+        'light-outline': '#C2C6D6',
+        'light-outline-variant': '#E1E2EC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'card-pad': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-eyebrow': ['12px', { lineHeight: '14px', letterSpacing: '0.9px', fontWeight: '700' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-page-bg text-light-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-md mx-auto min-h-[884px] flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Global Top Bar -->
+    <header class="sticky top-0 z-20 bg-page-bg/95 border-b border-border-subtle px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../menu-drawer/MenuNavigasi.html" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-sm bg-brand-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-brand-blue text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">shield</span>
+          </div>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">
+            <span class="text-brand-navy">Siber</span><span class="text-light-primary">Smart</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">notifications</span>
+          <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-light-primary"></span>
+        </button>
+        <div class="w-10 h-10 rounded-full bg-brand-navy text-light-on-secondary flex items-center justify-center font-headline text-title-sm" data-design-text-token="title-sm">PR</div>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <!-- Header Card -->
+      <article class="rounded-card-lg bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Riwayat Belajar</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Catatan pengerjaan kuis &amp; level AI</p>
+        </div>
+        <a href="../kuis-intro/KuisIntro.html" class="inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-4 py-2.5 font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Kuis Baru</span>
+        </a>
+      </article>
+
+      <!-- Search, Filter Chips & Date -->
+      <section class="flex flex-col gap-2.5">
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2 relative">
+            <span class="material-symbols-outlined text-light-on-surface-variant text-title-md absolute left-3.5 top-2.5">search</span>
+            <input type="search" placeholder="Cari tanggal atau level..." aria-label="Cari tanggal atau level" class="w-full rounded-full bg-light-surface-card border border-border-subtle pl-10 pr-4 py-2 font-body text-body-sm text-light-on-surface">
+          </div>
+          <input type="date" aria-label="Filter tanggal" value="2026-12-11" class="rounded-full bg-light-surface-card border border-border-subtle px-3 py-2 font-body text-body-sm text-light-on-surface">
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" aria-pressed="true" class="rounded-full bg-brand-navy text-light-on-secondary px-4 py-1.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Semua Level</button>
+          <button type="button" aria-pressed="false" class="rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface-variant px-4 py-1.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">RENDAH</button>
+          <button type="button" aria-pressed="false" class="rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface-variant px-4 py-1.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">SEDANG</button>
+          <button type="button" aria-pressed="false" class="rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface-variant px-4 py-1.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">TINGGI</button>
+        </div>
+      </section>
+
+      <!-- Attempt #2 Card -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-headline text-title-sm text-light-on-surface tabular-nums text-balance" data-design-text-token="title-sm">Percobaan #2 • 11 Des 2026, 14:40</span>
+          <span class="inline-flex items-center rounded-full bg-blue-tint text-light-primary px-3 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">SEDANG</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 rounded-md bg-page-bg border border-border-subtle p-3 text-center">
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total</span>
+            <span class="font-headline text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">73</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sandi</span>
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">80</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Phishing</span>
+            <span class="font-headline text-title-md text-orange-text tabular-nums" data-design-text-token="title-md">60</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Privasi</span>
+            <span class="font-headline text-title-md text-green-text tabular-nums" data-design-text-token="title-md">80</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Durasi: 4m 55d</span>
+          <a href="../hasil-belajar/HasilBelajar.html" class="font-label text-label-sm text-light-primary inline-flex items-center gap-0.5" data-design-text-token="label-sm">
+            Lihat Hasil <span class="material-symbols-outlined text-body-md">chevron_right</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Attempt #1 Card -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-headline text-title-sm text-light-on-surface tabular-nums text-balance" data-design-text-token="title-sm">Percobaan #1 • 08 Des 2026, 09:15</span>
+          <span class="inline-flex items-center rounded-full bg-orange-tint text-orange-text px-3 py-1 font-label text-label-sm shrink-0" data-design-text-token="label-sm">RENDAH</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 rounded-md bg-page-bg border border-border-subtle p-3 text-center">
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total</span>
+            <span class="font-headline text-title-md text-orange-text tabular-nums" data-design-text-token="title-md">53</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sandi</span>
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">60</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Phishing</span>
+            <span class="font-headline text-title-md text-orange-text tabular-nums" data-design-text-token="title-md">40</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Privasi</span>
+            <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">60</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Durasi: 5m 42d</span>
+          <a href="../hasil-belajar/HasilBelajar.html" class="font-label text-label-sm text-light-primary inline-flex items-center gap-0.5" data-design-text-token="label-sm">
+            Lihat Hasil <span class="material-symbols-outlined text-body-md">chevron_right</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Perkembangan Skor Line Chart -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Perkembangan Skor</h2>
+          <span class="inline-flex items-center rounded-full bg-green-tint text-green-text px-2.5 py-0.5 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">+20 Poin</span>
+        </div>
+        <svg viewBox="0 0 300 110" class="w-full h-28" fill="none" aria-label="Grafik perkembangan skor dari 53 ke 73">
+          <line x1="28" y1="20" x2="280" y2="20" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+          <line x1="28" y1="55" x2="280" y2="55" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+          <line x1="28" y1="90" x2="280" y2="90" stroke="#E2E8F0"></line>
+          <path d="M70 68 L230 34" stroke="#2F6FEB" stroke-width="3.5" stroke-linecap="round"></path>
+          <circle cx="70" cy="68" r="6" fill="#F5A340" stroke="#FFFFFF" stroke-width="2"></circle>
+          <circle cx="230" cy="34" r="6" fill="#2F6FEB" stroke="#FFFFFF" stroke-width="2"></circle>
+          <text x="70" y="56" text-anchor="middle" fill="#14284B" font-size="11" font-weight="700" font-family="Plus Jakarta Sans">53</text>
+          <text x="230" y="22" text-anchor="middle" fill="#245ED1" font-size="11" font-weight="700" font-family="Plus Jakarta Sans">73</text>
+          <text x="70" y="104" text-anchor="middle" fill="#5A5E6C" font-size="10" font-family="Plus Jakarta Sans">08 Des</text>
+          <text x="230" y="104" text-anchor="middle" fill="#5A5E6C" font-size="10" font-family="Plus Jakarta Sans">11 Des</text>
+        </svg>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

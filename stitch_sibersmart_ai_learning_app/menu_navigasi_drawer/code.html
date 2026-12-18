@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Navigasi — SiberSmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#14284B',
+        'brand-blue': '#2F6FEB',
+        'brand-orange': '#F5A340',
+        'brand-green': '#22A06B',
+        'page-bg': '#F5F8FC',
+        'blue-tint': '#EEF4FF',
+        'blue-tint-border': '#D4E2FC',
+        'orange-tint': '#FFF4E5',
+        'orange-text': '#895200',
+        'green-tint': '#E8F8F0',
+        'green-text': '#005233',
+        'border-subtle': '#E2E8F0',
+        'light-primary': '#245ED1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#001947',
+        'light-secondary': '#14284B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDF0FF',
+        'light-on-secondary-container': '#14284B',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#EFF0FB',
+        'light-on-surface': '#14284B',
+        'light-on-surface-variant': '#5A5E6C',
+        'light-outline': '#C2C6D6',
+        'light-outline-variant': '#E1E2EC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'card-pad': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-eyebrow': ['12px', { lineHeight: '14px', letterSpacing: '0.9px', fontWeight: '700' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-brand-navy/40 text-light-on-surface font-body min-h-[884px] flex" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <aside class="w-80 max-w-full min-h-[884px] bg-light-surface-card border-r border-border-subtle flex flex-col justify-between p-5 shadow-xl" aria-label="Menu Navigasi SiberSmart" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-6">
+      <!-- Drawer Header: Logo + Tagline + Close (X) -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-md bg-brand-navy flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-brand-blue text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">shield</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md leading-tight" data-design-text-token="title-md">
+              <span class="text-brand-navy">Siber</span><span class="text-light-primary">Smart</span>
+            </span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Cerdas Digital, Aman Berselancar.</span>
+          </div>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Tutup menu" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-page-bg border border-border-subtle text-light-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <!-- Navigation Items -->
+      <nav class="flex flex-col gap-1.5" aria-label="Menu Utama">
+        <a href="../beranda/Beranda.html" class="flex items-center gap-3 px-4 py-3 rounded-full bg-blue-tint text-light-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">home</span>
+          <span data-design-text-token="label-lg">Beranda</span>
+        </a>
+
+        <a href="../materi-pembelajaran/MateriPembelajaran.html" class="flex items-center gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">menu_book</span>
+          <span data-design-text-token="label-lg">Materi Pembelajaran</span>
+        </a>
+
+        <a href="../kuis-intro/KuisIntro.html" class="flex items-center justify-between gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-title-md">quiz</span>
+            <span data-design-text-token="label-lg">Kuis Interaktif</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-2.5 py-0.5 font-label text-label-sm">
+            <span data-design-text-token="label-sm">15</span>
+          </span>
+        </a>
+
+        <a href="../hasil-belajar/HasilBelajar.html" class="flex items-center gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">bar_chart</span>
+          <span data-design-text-token="label-lg">Hasil Belajar</span>
+        </a>
+
+        <a href="../rekomendasi-ai/RekomendasiAI.html" class="flex items-center justify-between gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-title-md">auto_awesome</span>
+            <span data-design-text-token="label-lg">Rekomendasi AI</span>
+          </span>
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" class="inline-flex items-center rounded-full bg-blue-tint text-light-primary px-2.5 py-0.5 font-label text-label-sm">
+            <span data-design-text-token="label-sm">AI</span>
+          </span>
+        </a>
+
+        <a href="../riwayat-belajar/RiwayatBelajar.html" class="flex items-center gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">history</span>
+          <span data-design-text-token="label-lg">Riwayat Belajar</span>
+        </a>
+
+        <hr class="my-2 border-border-subtle">
+
+        <a href="../dashboard-guru/DashboardGuru.html" class="flex items-center gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">supervisor_account</span>
+          <span data-design-text-token="label-lg">Dashboard Guru</span>
+        </a>
+
+        <a href="../umpan-balik/UmpanBalik.html" class="flex items-center gap-3 px-4 py-3 rounded-full text-light-on-surface-variant hover:bg-page-bg font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md">rate_review</span>
+          <span data-design-text-token="label-lg">Umpan Balik Aplikasi</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Student Profile Card -->
+    <div class="rounded-card bg-page-bg border border-border-subtle p-3.5 flex items-center gap-3 mt-6">
+      <div class="w-10 h-10 rounded-full bg-brand-navy text-light-on-secondary flex items-center justify-center font-headline text-title-sm shrink-0" data-design-text-token="title-sm">PR</div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Putri Ramadani</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kelas VII-A • SMP</span>
+      </div>
+    </div>
+  </aside>
+
+
+</body></html>

@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('feedbacks', function (Blueprint $table) { $table->id(); $table->string('respondent_name'); $table->string('role')->default('Siswa'); $table->unsignedTinyInteger('ease_rating'); $table->unsignedTinyInteger('visual_rating'); $table->unsignedTinyInteger('usefulness_rating'); $table->unsignedTinyInteger('comprehension_rating')->default(4); $table->unsignedTinyInteger('reuse_rating')->default(4); $table->text('comments')->nullable(); $table->timestamps(); }); } public function down(): void { Schema::dropIfExists('feedbacks'); } };

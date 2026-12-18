@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('materials', function (Blueprint $table) { $table->id(); $table->string('title'); $table->string('slug')->unique(); $table->string('category'); $table->enum('level',['dasar','sedang','lanjutan']); $table->unsignedSmallInteger('duration_minutes')->default(10); $table->text('summary'); $table->longText('content'); $table->string('icon')->default('✦'); $table->string('color')->default('blue'); $table->timestamps(); }); } public function down(): void { Schema::dropIfExists('materials'); } };

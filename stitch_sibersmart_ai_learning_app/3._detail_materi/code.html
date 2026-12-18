@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Materi: Mengenali Phishing — SiberSmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#14284B',
+        'brand-blue': '#2F6FEB',
+        'brand-orange': '#F5A340',
+        'brand-green': '#22A06B',
+        'page-bg': '#F5F8FC',
+        'blue-tint': '#EEF4FF',
+        'blue-tint-border': '#D4E2FC',
+        'orange-tint': '#FFF4E5',
+        'orange-text': '#895200',
+        'green-tint': '#E8F8F0',
+        'green-text': '#005233',
+        'border-subtle': '#E2E8F0',
+        'light-primary': '#245ED1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#001947',
+        'light-secondary': '#14284B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDF0FF',
+        'light-on-secondary-container': '#14284B',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#EFF0FB',
+        'light-on-surface': '#14284B',
+        'light-on-surface-variant': '#5A5E6C',
+        'light-outline': '#C2C6D6',
+        'light-outline-variant': '#E1E2EC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'card-pad': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-eyebrow': ['12px', { lineHeight: '14px', letterSpacing: '0.9px', fontWeight: '700' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-page-bg text-light-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-md mx-auto min-h-[884px] flex flex-col pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Global Top Bar -->
+    <header class="sticky top-0 z-20 bg-page-bg/95 border-b border-border-subtle px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../menu-drawer/MenuNavigasi.html" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-sm bg-brand-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-brand-blue text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">shield</span>
+          </div>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">
+            <span class="text-brand-navy">Siber</span><span class="text-light-primary">Smart</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">notifications</span>
+          <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-light-primary"></span>
+        </button>
+        <div class="w-10 h-10 rounded-full bg-brand-navy text-light-on-secondary flex items-center justify-center font-headline text-title-sm" data-design-text-token="title-sm">PR</div>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <!-- Back Arrow + Chapter Chip + Title -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center gap-3">
+          <a href="../materi-pembelajaran/MateriPembelajaran.html" aria-label="Kembali ke Materi Pembelajaran" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </a>
+          <span class="inline-flex items-center rounded-full bg-blue-tint text-light-primary px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Bab 2 • 10 Menit</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Mengenali Phishing</h1>
+      </section>
+
+      <!-- Card: Penjelasan -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-2">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Penjelasan</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Phishing adalah upaya penipuan digital di mana pelaku menyamar sebagai pihak tepercaya—seperti guru, sekolah, atau instansi resmi—untuk mencuri kata sandi, kode OTP, atau data pribadi korban melalui tautan palsu.
+        </p>
+      </article>
+
+      <!-- Card: Contoh Kasus (Gorontalo Chat Bubble) -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Contoh Kasus</h2>
+          <span class="inline-flex items-center rounded-full bg-orange-tint text-orange-text px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Waspada!</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Skenario pesan WhatsApp palsu yang beredar di kalangan pelajar SMP di Gorontalo:
+        </p>
+        <!-- Chat Bubble -->
+        <div class="rounded-card bg-page-bg border border-border-subtle p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">+62 852-9914-XXXX (Mengaku Dinas Pendidikan Gorontalo)</span>
+          </div>
+          <div class="rounded-md bg-light-surface-card border border-border-subtle p-3.5 flex flex-col gap-2">
+            <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+              &#34;Selamat siang Adik-adik SMP Kota Gorontalo. Akun e-learning sekolah akan diblokir hari ini. Segera verifikasi ulang dengan klik tautan berikut dan masukkan username serta kata sandi akun belajarmu dalam 15 menit: bit.ly/verifikasi-gorontalo-edu&#34;
+            </p>
+            <span class="font-body text-body-sm text-light-on-surface-variant self-end tabular-nums" data-design-text-token="body-sm">13:14</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Tanda-tanda Phishing -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Tanda-tanda Phishing</h2>
+        <ul class="flex flex-col gap-2.5">
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-brand-orange text-title-md shrink-0 mt-0.5">warning</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pengirim memakai nomor pribadi tak dikenal namun mengaku pihak sekolah atau dinas.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-brand-orange text-title-md shrink-0 mt-0.5">warning</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Mendesak korban agar bertindak cepat (contoh: &#34;akun diblokir dalam 15 menit&#34;).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-brand-orange text-title-md shrink-0 mt-0.5">warning</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Meminta kata sandi atau kode rahasia melalui tautan singkat yang mencurigakan.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Green Tip Box: Tips Aman -->
+      <article class="rounded-card bg-green-tint border border-brand-green/30 p-card-pad flex items-start gap-3">
+        <span class="material-symbols-outlined text-green-text text-headline-md shrink-0">verified_user</span>
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-title-md text-green-text" data-design-text-token="title-md">Tips Aman</h2>
+          <p class="font-body text-body-md text-green-text text-pretty" data-design-text-token="body-md">
+            Sekolah dan guru Informatika tidak pernah meminta kata sandi lewat WhatsApp. Selalu konfirmasi langsung ke wali kelas atau guru sebelum mengeklik tautan.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-card border-t border-border-subtle">
+      <div class="max-w-md mx-auto px-page-margin py-3 flex items-center gap-3">
+        <a href="../kuis-intro/KuisIntro.html" class="flex-1 inline-flex items-center justify-center rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface px-4 py-3 font-label text-label-lg">
+          <span data-design-text-token="label-lg">Mulai Kuis</span>
+        </a>
+        <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary text-light-on-primary px-4 py-3 font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">Tandai Selesai</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

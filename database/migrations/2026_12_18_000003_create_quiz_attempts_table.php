@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('quiz_attempts', function (Blueprint $table) { $table->id(); $table->string('student_name'); $table->unsignedTinyInteger('score'); $table->unsignedInteger('duration_seconds'); $table->unsignedSmallInteger('correct_count'); $table->unsignedSmallInteger('wrong_count'); $table->json('topic_scores')->nullable(); $table->enum('prediction_category',['TINGGI','SEDANG','RENDAH']); $table->text('recommendation'); $table->timestamps(); }); } public function down(): void { Schema::dropIfExists('quiz_attempts'); } };

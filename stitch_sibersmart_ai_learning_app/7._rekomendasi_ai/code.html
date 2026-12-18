@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekomendasi AI — SiberSmart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#14284B',
+        'brand-blue': '#2F6FEB',
+        'brand-orange': '#F5A340',
+        'brand-green': '#22A06B',
+        'page-bg': '#F5F8FC',
+        'blue-tint': '#EEF4FF',
+        'blue-tint-border': '#D4E2FC',
+        'orange-tint': '#FFF4E5',
+        'orange-text': '#895200',
+        'green-tint': '#E8F8F0',
+        'green-text': '#005233',
+        'border-subtle': '#E2E8F0',
+        'light-primary': '#245ED1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DAE2FF',
+        'light-on-primary-container': '#001947',
+        'light-secondary': '#14284B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDF0FF',
+        'light-on-secondary-container': '#14284B',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-muted': '#EFF0FB',
+        'light-on-surface': '#14284B',
+        'light-on-surface-variant': '#5A5E6C',
+        'light-outline': '#C2C6D6',
+        'light-outline-variant': '#E1E2EC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'card': '20px',
+        'card-lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'card-pad': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-eyebrow': ['12px', { lineHeight: '14px', letterSpacing: '0.9px', fontWeight: '700' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-page-bg text-light-on-surface font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="max-w-md mx-auto min-h-[884px] flex flex-col pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Global Top Bar -->
+    <header class="sticky top-0 z-20 bg-page-bg/95 border-b border-border-subtle px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../menu-drawer/MenuNavigasi.html" aria-label="Buka menu navigasi" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-sm bg-brand-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-brand-blue text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">shield</span>
+          </div>
+          <span class="font-headline text-title-md" data-design-text-token="title-md">
+            <span class="text-brand-navy">Siber</span><span class="text-light-primary">Smart</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-card border border-border-subtle text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md">notifications</span>
+          <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-light-primary"></span>
+        </button>
+        <div class="w-10 h-10 rounded-full bg-brand-navy text-light-on-secondary flex items-center justify-center font-headline text-title-sm" data-design-text-token="title-sm">PR</div>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-gutter-lg">
+      <!-- Header Card with Sparkle Icon -->
+      <article class="rounded-card-lg bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex items-center gap-4">
+        <div class="w-12 h-12 rounded-md bg-blue-tint text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md">auto_awesome</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-eyebrow uppercase text-light-primary" data-design-text-token="label-eyebrow">ANALISIS ADAPTIF SIBERSMART</span>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Rekomendasi AI</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Berdasarkan Percobaan #2</span>
+        </div>
+      </article>
+
+      <!-- Level Kemampuan Siswa -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-eyebrow uppercase text-light-primary" data-design-text-token="label-eyebrow">LEVEL KEMAMPUAN SISWA</span>
+          <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">Skor: 73/100</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-md bg-page-bg border border-border-subtle p-3 flex flex-col items-center gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">RENDAH</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">&lt; 60</span>
+          </div>
+
+          <div class="rounded-md bg-blue-tint border-2 border-light-primary p-3 flex flex-col items-center gap-1">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">SEDANG</span>
+            <span class="rounded-full bg-light-surface-card border border-blue-tint-border text-light-primary px-2 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Aktif</span>
+          </div>
+
+          <div class="rounded-md bg-page-bg border border-border-subtle p-3 flex flex-col items-center gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TINGGI</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">≥ 80</span>
+          </div>
+        </div>
+
+        <!-- Penjelasan Prediksi AI -->
+        <div class="rounded-md bg-blue-tint/70 border border-blue-tint-border p-3.5 flex flex-col gap-1">
+          <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Penjelasan Prediksi AI</span>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Kamu sudah cukup memahami konsep dasar keamanan digital. Dengan latihan tambahan pada subtopik terlemah, levelmu bisa naik ke TINGGI.
+          </p>
+        </div>
+      </article>
+
+      <!-- Navy Card: Fokus Belajarmu Berikutnya -->
+      <article class="rounded-card-lg bg-brand-navy text-light-on-secondary p-card-pad flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-eyebrow uppercase text-light-primary-container" data-design-text-token="label-eyebrow">FOKUS BELAJARMU BERIKUTNYA</span>
+          <span class="inline-flex items-center rounded-full bg-orange-tint text-orange-text px-3 py-1 font-label text-label-sm" data-design-text-token="label-sm">Skor Terendah</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-secondary" data-design-text-token="headline-md">Mengenali Phishing</h2>
+        <div class="rounded-md bg-light-primary/20 border border-light-primary/40 p-3.5">
+          <p class="font-body text-body-md text-light-primary-container text-pretty" data-design-text-token="body-md">
+            &#34;Perhatikan ciri pengirim palsu, tautan singkat mencurigakan, dan desakan waktu sebelum memasukkan kata sandi akun sekolah.&#34;
+          </p>
+        </div>
+      </article>
+
+      <!-- Jalur Belajar yang Disesuaikan -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-3.5">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Jalur Belajar yang Disesuaikan</h2>
+
+        <div class="flex flex-col gap-3">
+          <div class="rounded-md bg-page-bg border border-border-subtle p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">1. Baca ulang ringkasan Mengenali Phishing</span>
+              <span class="rounded-full bg-blue-tint text-light-primary px-2.5 py-0.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Latihan Tambahan</span>
+            </div>
+            <a href="../detail-materi/DetailMateri.html" class="self-start inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Buka Ringkasan</span>
+            </a>
+          </div>
+
+          <div class="rounded-md bg-page-bg border border-border-subtle p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">2. Latihan Tambahan 5 soal</span>
+              <span class="rounded-full bg-blue-tint text-light-primary px-2.5 py-0.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Latihan Tambahan</span>
+            </div>
+            <a href="../kuis-soal/KuisSoal.html" class="self-start inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Kerjakan 5 Soal</span>
+            </a>
+          </div>
+
+          <div class="rounded-md bg-page-bg border border-border-subtle p-3.5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">3. Kuis ulang</span>
+              <span class="rounded-full bg-blue-tint text-light-primary px-2.5 py-0.5 font-label text-label-sm shrink-0" data-design-text-token="label-sm">Latihan Tambahan</span>
+            </div>
+            <a href="../kuis-intro/KuisIntro.html" class="self-start inline-flex items-center rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Mulai Kuis Ulang</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Compact Comparison: TINGGI vs RENDAH -->
+      <article class="rounded-card bg-light-surface-card border border-border-subtle p-card-pad shadow-sm flex flex-col gap-2.5">
+        <h2 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Bagaimana adaptasi untuk level lain?</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-md bg-green-tint p-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-green-text" data-design-text-token="label-sm">TINGGI</span>
+            <p class="font-body text-body-sm text-green-text" data-design-text-token="body-sm">Mendapat materi lanjutan &amp; soal tantangan.</p>
+          </div>
+          <div class="rounded-md bg-orange-tint p-3 flex flex-col gap-1">
+            <span class="font-label text-label-sm text-orange-text" data-design-text-token="label-sm">RENDAH</span>
+            <p class="font-body text-body-sm text-orange-text" data-design-text-token="body-sm">Mendapat penjelasan ulang konsep dasar.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
