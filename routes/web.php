@@ -18,4 +18,5 @@ Route::middleware(EnsureStudentLogin::class)->group(function () {
     Route::get('/guru', [LearningController::class,'teacher'])->name('guru');
     Route::get('/umpan-balik', [LearningController::class,'feedback'])->name('feedback');
     Route::post('/umpan-balik', [LearningController::class,'submitFeedback'])->name('feedback.store');
+    Route::get('/laporan-responden', [LearningController::class,'feedbackReport'])->name('feedback.report');
 });

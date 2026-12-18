@@ -65,5 +65,27 @@ class LearningController extends Controller
     public function history(Request $request) { $query=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest(); if ($request->filled('level') && in_array($request->input('level'),['RENDAH','SEDANG','TINGGI'],true)) $query->where('prediction_category',$request->input('level')); if ($request->filled('cari')) $query->where(fn($q)=>$q->where('student_name','like','%'.$request->input('cari').'%')->orWhere('prediction_category','like','%'.$request->input('cari').'%')->orWhereDate('created_at',$request->input('cari'))); return view('pages.history',['attempts'=>$query->take(20)->get()]); }
     public function teacher() { return view('pages.teacher',['attempts'=>QuizAttempt::latest()->get(),'students'=>QuizAttempt::distinct('student_name')->count('student_name'),'average'=>round(QuizAttempt::avg('score') ?? 0),'feedbackCount'=>Feedback::count()]); }
     public function feedback() { return view('pages.feedback',['count'=>Feedback::count()]); }
+    public function feedbackReport()
+    {
+        $feedbacks = Feedback::latest()->get();
+        $ratings = [
+            'Kemudahan penggunaan' => 'ease_rating',
+            'Kenyamanan tampilan' => 'visual_rating',
+            'Pemahaman materi' => 'usefulness_rating',
+            'Manfaat rekomendasi AI' => 'comprehension_rating',
+            'Keinginan menggunakan kembali' => 'reuse_rating',
+        ];
+        $averages = collect($ratings)->mapWithKeys(fn ($column) => [$column => round($feedbacks->avg($column) ?? 0, 2)]);
+        $overallAverage = $feedbacks->isEmpty() ? 0 : round($feedbacks->avg(fn ($feedback) => collect($ratings)->avg(fn ($column) => $feedback->{$column})) ?? 0, 2);
+
+        return view('pages.feedback-report', [
+            'feedbacks' => $feedbacks,
+            'ratings' => $ratings,
+            'averages' => $averages,
+            'overallAverage' => $overallAverage,
+            'studentCount' => $feedbacks->where('role', 'Siswa')->count(),
+            'teacherCount' => $feedbacks->where('role', 'Guru')->count(),
+        ]);
+    }
     public function submitFeedback(Request $request) { $data=$request->validate(['nama'=>['required','string','min:2','max:80'],'peran'=>['required','in:Siswa,Guru'],'kemudahan'=>['required','integer','between:1,5'],'visual'=>['required','integer','between:1,5'],'pemahaman'=>['required','integer','between:1,5'],'rekomendasi'=>['required','integer','between:1,5'],'ingin_kembali'=>['required','integer','between:1,5'],'komentar'=>['nullable','string','max:1000']]); Feedback::create(['respondent_name'=>$data['nama'],'role'=>$data['peran'],'ease_rating'=>$data['kemudahan'],'visual_rating'=>$data['visual'],'usefulness_rating'=>$data['pemahaman'],'comprehension_rating'=>$data['rekomendasi'],'reuse_rating'=>$data['ingin_kembali'],'comments'=>$data['komentar'] ?? null]); return redirect()->route('feedback')->with('success','Terima kasih! Umpan balikmu sudah tersimpan.'); }
 }
