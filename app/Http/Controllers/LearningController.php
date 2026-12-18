@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\{Feedback,Material,Question,QuizAttempt};
+use App\Models\{Feedback,Material,Question,QuizAttempt,StudentMaterialProgress};
 use App\Services\AdaptivePredictionService;
 use Illuminate\Http\Request;
 
@@ -10,9 +10,50 @@ class LearningController extends Controller
     public function login(Request $request) { if ($request->session()->has('student_name') && $request->session()->has('student_class')) return redirect()->route('home'); return view('auth.login'); }
     public function authenticate(Request $request) { $data=$request->validate(['nama'=>['required','string','min:2','max:80'],'kelas'=>['required','string','min:2','max:30']]); $request->session()->regenerate(); $request->session()->forget(['quiz_order','quiz_answers','quiz_started','quiz_name','latest_attempt_id']); $request->session()->put(['student_name'=>trim($data['nama']),'student_class'=>trim($data['kelas'])]); return redirect()->intended(route('home')); }
     public function logout(Request $request) { $request->session()->invalidate(); $request->session()->regenerateToken(); return redirect()->route('login'); }
-    public function home(Request $request) { $attempt=QuizAttempt::find($request->session()->get('latest_attempt_id')); return view('pages.home', ['materials'=>Material::take(3)->get(), 'attempt'=>$attempt, 'studentName'=>$request->session()->get('student_name',$attempt?->student_name ?? 'Pelajar')]); }
-    public function materials() { return view('pages.materials', ['materials'=>Material::orderByRaw("CASE level WHEN 'dasar' THEN 1 WHEN 'sedang' THEN 2 ELSE 3 END")->get()]); }
-    public function detail(string $slug) { return view('pages.detail', ['material'=>Material::where('slug',$slug)->firstOrFail()]); }
+    public function home(Request $request)
+    {
+        $studentName = $request->session()->get('student_name');
+        $studentClass = $request->session()->get('student_class');
+        $attempt = QuizAttempt::where('student_name',$studentName)->where('student_class',$studentClass)->latest()->first();
+        $moduleSlugs = ['kata-sandi-aman','mengenali-phishing','privasi-perilaku-aman'];
+        $totalModules = Material::whereIn('slug',$moduleSlugs)->count();
+        $completedModules = StudentMaterialProgress::where('student_name',$studentName)->where('student_class',$studentClass)->whereNotNull('completed_at')->count();
+
+        return view('pages.home', [
+            'materials'=>Material::take(3)->get(), 'attempt'=>$attempt,
+            'studentName'=>$studentName, 'completedModules'=>$completedModules,
+            'totalModules'=>$totalModules, 'progressPercent'=>$totalModules ? (int) round($completedModules / $totalModules * 100) : 0,
+        ]);
+    }
+    public function materials(Request $request)
+    {
+        $moduleSlugs = ['kata-sandi-aman','mengenali-phishing','privasi-perilaku-aman'];
+        $materials = Material::whereIn('slug',$moduleSlugs)->orderByRaw("CASE slug WHEN 'kata-sandi-aman' THEN 1 WHEN 'mengenali-phishing' THEN 2 WHEN 'privasi-perilaku-aman' THEN 3 ELSE 4 END")->get();
+        $completedMaterialIds = StudentMaterialProgress::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->whereNotNull('completed_at')->pluck('material_id');
+        $totalModules = $materials->count();
+        $completedModules = $completedMaterialIds->count();
+
+        return view('pages.materials', [
+            'materials'=>$materials, 'completedMaterialIds'=>$completedMaterialIds,
+            'completedModules'=>$completedModules, 'totalModules'=>$totalModules,
+            'progressPercent'=>$totalModules ? (int) round($completedModules / $totalModules * 100) : 0,
+        ]);
+    }
+    public function detail(Request $request, string $slug)
+    {
+        $material = Material::where('slug',$slug)->firstOrFail();
+        $isCompleted = StudentMaterialProgress::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->where('material_id',$material->id)->whereNotNull('completed_at')->exists();
+        return view('pages.detail', ['material'=>$material, 'isCompleted'=>$isCompleted]);
+    }
+    public function completeMaterial(Request $request, string $slug)
+    {
+        $material = Material::where('slug',$slug)->firstOrFail();
+        StudentMaterialProgress::updateOrCreate(
+            ['student_name'=>$request->session()->get('student_name'),'student_class'=>$request->session()->get('student_class'),'material_id'=>$material->id],
+            ['completed_at'=>now()],
+        );
+        return redirect()->route('materi.index')->with('success','Materi ditandai selesai. Progres belajarmu sudah diperbarui.');
+    }
     public function quizIntro(Request $request) { return view('quiz.intro', ['total'=>Question::count(),'studentName'=>$request->session()->get('student_name','')]); }
     public function quiz(Request $request)
     {

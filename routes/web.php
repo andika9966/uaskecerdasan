@@ -9,6 +9,7 @@ Route::middleware(EnsureStudentLogin::class)->group(function () {
     Route::get('/', [LearningController::class,'home'])->name('home');
     Route::get('/materi', [LearningController::class,'materials'])->name('materi.index');
     Route::get('/materi/{slug}', [LearningController::class,'detail'])->name('materi.detail');
+    Route::post('/materi/{slug}/selesai', [LearningController::class,'completeMaterial'])->name('materi.complete');
     Route::get('/kuis', [LearningController::class,'quizIntro'])->name('quiz.intro');
     Route::get('/kuis/mulai', [LearningController::class,'quiz'])->name('quiz.play');
     Route::post('/kuis/mulai', [LearningController::class,'submit'])->name('quiz.submit');
