@@ -122,22 +122,58 @@ class LearningController extends Controller
     public function history(Request $request) { $query=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest(); if ($request->filled('level') && in_array($request->input('level'),['RENDAH','SEDANG','TINGGI'],true)) $query->where('prediction_category',$request->input('level')); if ($request->filled('cari')) $query->where(fn($q)=>$q->where('student_name','like','%'.$request->input('cari').'%')->orWhere('prediction_category','like','%'.$request->input('cari').'%')->orWhereDate('created_at',$request->input('cari'))); return view('pages.history',['attempts'=>$query->take(20)->get()]); }
     public function teacher(Request $request)
     {
-        $classes = QuizAttempt::query()->select('student_class')->distinct()->orderBy('student_class')->pluck('student_class');
+        $storedClasses = QuizAttempt::query()->select('student_class')->distinct()->orderBy('student_class')->pluck('student_class');
+        $classes = $storedClasses
+            ->groupBy(fn ($class) => $this->normalizeClassKey($class))
+            ->map(fn ($variants, $key) => [
+                'key' => $key,
+                'label' => $this->formatClassLabel($variants->first()),
+                'values' => $variants->values()->all(),
+            ])
+            ->sortBy('label')
+            ->values();
+        $classLabelsByValue = [];
+        foreach ($classes as $class) {
+            foreach ($class['values'] as $value) $classLabelsByValue[$value] = $class['label'];
+        }
+
         $selectedClass = $request->query('kelas');
-        if (!in_array($selectedClass, $classes->all(), true)) $selectedClass = null;
+        if (!is_string($selectedClass) || !$classes->contains(fn ($class) => $class['key'] === $selectedClass)) $selectedClass = null;
 
         $attemptQuery = QuizAttempt::query();
-        if ($selectedClass !== null) $attemptQuery->where('student_class', $selectedClass);
+        if ($selectedClass !== null) {
+            $selectedGroup = $classes->firstWhere('key', $selectedClass);
+            $attemptQuery->whereIn('student_class', $selectedGroup['values']);
+        }
         $attempts = $attemptQuery->latest()->get();
 
         return view('pages.teacher', [
             'attempts' => $attempts,
             'classes' => $classes,
+            'classLabelsByValue' => $classLabelsByValue,
             'selectedClass' => $selectedClass,
-            'students' => $attempts->unique(fn ($attempt) => $attempt->student_name.'|'.$attempt->student_class)->count(),
+            'students' => $attempts->unique(fn ($attempt) => $attempt->student_name.'|'.$this->normalizeClassKey($attempt->student_class))->count(),
             'average' => round($attempts->avg('score') ?? 0),
             'feedbackCount' => Feedback::whereNotNull('sus_score')->count(),
         ]);
+    }
+
+    private function normalizeClassKey(string $class): string
+    {
+        $class = preg_replace('/^kelas\s*/iu', '', trim($class)) ?? trim($class);
+        return preg_replace('/[\s_-]+/u', '', mb_strtoupper($class)) ?? mb_strtoupper($class);
+    }
+
+    private function formatClassLabel(string $class): string
+    {
+        $class = preg_replace('/^kelas\s*/iu', '', trim($class)) ?? trim($class);
+        $class = mb_strtoupper($class);
+        $key = $this->normalizeClassKey($class);
+        if (preg_match('/^([IVXLCDM]+)([A-Z][A-Z0-9]*)$/u', $key, $matches) === 1) {
+            return $matches[1].'-'.$matches[2];
+        }
+
+        return trim(preg_replace('/[\s_-]+/u', '-', $class) ?? $class, '-');
     }
     public function feedback(Request $request)
     {
