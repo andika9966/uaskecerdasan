@@ -9,7 +9,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
         // Stale form (expired/regenerated session token): send the user back instead of a bare 419 page.
-        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, \Illuminate\Http\Request $request) {
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, \Illuminate\Http\Request $request) {
+            // Laravel converts TokenMismatchException into HttpException(419) before render callbacks run.
+            if ($e->getStatusCode() !== 419) {
+                return null;
+            }
             if ($request->session()->has('student_name') && $request->session()->has('student_class')) {
                 return redirect()->route('home');
             }
