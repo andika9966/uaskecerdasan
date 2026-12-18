@@ -147,7 +147,10 @@ class LearningController extends Controller
             'score' => 'sus_score',
             default => 'created_at',
         };
-        $feedbacks = $query->orderBy($orderColumn, $direction)->paginate(15)->withQueryString();
+        $printMode = $request->boolean('cetak');
+        $filteredCount = (clone $query)->count();
+        $orderedQuery = (clone $query)->orderBy($orderColumn, $direction);
+        $feedbacks = $printMode ? $orderedQuery->get() : $orderedQuery->paginate(15)->withQueryString();
         $completed = Feedback::whereNotNull('sus_score');
 
         return view('pages.feedback-report', [
@@ -155,9 +158,10 @@ class LearningController extends Controller
             'respondentCount' => (clone $completed)->count(),
             'averageSus' => round((clone $completed)->avg('sus_score') ?? 0, 1),
             'highSusCount' => (clone $completed)->where('sus_score', '>', 67)->count(),
-            'filteredCount' => $feedbacks->total(),
+            'filteredCount' => $filteredCount,
             'sort' => $sort,
             'direction' => $direction,
+            'printMode' => $printMode,
         ]);
     }
 
