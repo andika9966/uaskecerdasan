@@ -71,7 +71,8 @@ class LearningController extends Controller
         abort_if(count($ids) === 0, 404, 'Belum ada soal. Jalankan database seeder.');
         $index=max(0,min(count($ids)-1,(int)$request->query('soal',1)-1));
         $question=Question::findOrFail($ids[$index]);
-        return view('quiz.play', ['question'=>$question,'index'=>$index,'total'=>count($ids),'selected'=>$request->session()->get("quiz_answers.{$question->id}")]);
+        $elapsedSeconds = max(0, now()->timestamp - (int) $request->session()->get('quiz_started', now()->timestamp));
+        return view('quiz.play', ['question'=>$question,'index'=>$index,'total'=>count($ids),'selected'=>$request->session()->get("quiz_answers.{$question->id}"),'elapsedSeconds'=>$elapsedSeconds]);
     }
     public function submit(Request $request, AdaptivePredictionService $predictor)
     {
