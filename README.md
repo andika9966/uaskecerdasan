@@ -36,18 +36,17 @@ Setelah Render selesai deploy, gunakan URL `*.onrender.com` yang ditampilkan di 
 
 Seeder mengisi empat materi, lima belas soal kuis, dan sepuluh responden umpan balik berlabel demo. Data responden awal adalah data contoh, bukan hasil penelitian nyata. Tidak ada percobaan kuis demo; riwayat mulai terisi setelah siswa mengerjakan kuis. Saat memulai kuis, siswa memasukkan namanya sendiri. Mengirim form umpan balik akan menambah data baru.
 
+## Umpan balik aplikasi dan skor SUS
+
+Formulir umpan balik tersedia untuk pengguna yang sudah masuk melalui menu **Umpan Balik Aplikasi**. Jawaban identitas, pengalaman penggunaan, 10 butir SUS, dan saran disimpan pada tabel `feedbacks`. Migrasi `2026_12_18_000007_add_sus_feedback_fields` menambah kolom baru tanpa menghapus kolom atau data umpan balik lama.
+
+Skor dihitung di backend: kontribusi butir ganjil adalah jawaban dikurangi 1, kontribusi butir genap adalah 5 dikurangi jawaban, kemudian jumlah kontribusi dikalikan 2,5. Nilai disimpan dengan satu angka desimal agar skor setengah poin tetap utuh. Token unik pada formulir mencegah pengiriman ulang yang tidak sengaja. Laporan dapat dicari, difilter menurut rentang SUS, diurutkan, dan dicetak dari menu **Dashboard Guru**.
+
 ## Prediksi dan fitur model
 
-Fitur model sesuai contoh tugas: `nilai_kuis` (0–100), `waktu_pengerjaan` (detik), `jumlah_salah` (jumlah soal salah). Laravel mencoba menjalankan `predict.py` jika file `model_prediksi.pkl` tersedia. Jika model atau Python/joblib belum ada, kategori sementara dihitung dari skor (TINGGI ≥ 80, SEDANG ≥ 60, selain itu RENDAH). Rekomendasi level mengikuti kategori tersebut.
+Prediksi kategori menggunakan pohon keputusan di `predict.py` dengan fitur `nilai_kuis` (0–100), `waktu_pengerjaan` (detik), dan `jumlah_salah` (jumlah soal salah). Pohon saat ini membagi kategori berdasarkan skor: di bawah 60 = `RENDAH`, 60–79 = `SEDANG`, dan 80 ke atas = `TINGGI`. Laravel menjalankan skrip Python saat tersedia; jika Python tidak tersedia, aplikasi memakai aturan skor yang sama sebagai fallback.
 
-Pasang dependensi Python adapter bila akan menghubungkan model:
-
-```powershell
-python -m pip install joblib scikit-learn
-```
-
-Letakkan `model_prediksi.pkl` dari Tugas 4 di root proyek. Model harus menerima tiga fitur dalam urutan nilai kuis, waktu pengerjaan (detik), jumlah salah dan menghasilkan salah satu label `TINGGI`, `SEDANG`, atau `RENDAH`.
-
+Pohon ini mengikuti rubrik kategori aplikasi karena proyek belum memiliki dataset berlabel untuk melatih model. Fitur durasi dan jumlah salah tetap dikirim dan dicatat, tetapi belum digunakan sebagai pemisah pada pohon keputusan.
 ## Referensi tampilan
 
 Sebelas berkas HTML Stitch diekstrak ke `stitch_sibersmart_ai_learning_app/` dan dipakai untuk menyelaraskan warna, tipografi, drawer, alur halaman, tiga materi, skenario soal phishing, komposisi kuis 15 soal, dan form lima skala evaluasi. HTML tersebut dipertahankan sebagai referensi; aplikasi aktif memakai Blade dan seluruh navigasi internal menggunakan named routes Laravel.

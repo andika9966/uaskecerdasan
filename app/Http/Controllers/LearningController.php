@@ -3,7 +3,11 @@ namespace App\Http\Controllers;
 
 use App\Models\{Feedback,Material,Question,QuizAttempt,StudentMaterialProgress};
 use App\Services\AdaptivePredictionService;
+use App\Services\SusScoreCalculator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Str;
 
 class LearningController extends Controller
 {
@@ -104,29 +108,129 @@ class LearningController extends Controller
     public function result(Request $request) { $attempt=QuizAttempt::find($request->session()->get('latest_attempt_id')); return view('pages.result',['attempt'=>$attempt]); }
     public function recommendations(Request $request) { $attempt=QuizAttempt::find($request->session()->get('latest_attempt_id')); $level=match($attempt?->prediction_category){'TINGGI'=>'lanjutan','SEDANG'=>'sedang','RENDAH'=>'dasar',default=>'dasar'}; $materials=Material::where('level',$level)->get(); $weakest=collect($attempt?->topic_scores ?? [])->sort()->keys()->first(); $focusSlug=match($weakest){'Mengenali Phishing'=>'mengenali-phishing','Kata Sandi Aman'=>'kata-sandi-aman','Privasi Digital'=>'privasi-perilaku-aman',default=>'mengenali-phishing'}; return view('pages.recommendations',['attempt'=>$attempt,'materials'=>$materials,'level'=>$level,'focusMaterial'=>Material::where('slug',$focusSlug)->first()]); }
     public function history(Request $request) { $query=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest(); if ($request->filled('level') && in_array($request->input('level'),['RENDAH','SEDANG','TINGGI'],true)) $query->where('prediction_category',$request->input('level')); if ($request->filled('cari')) $query->where(fn($q)=>$q->where('student_name','like','%'.$request->input('cari').'%')->orWhere('prediction_category','like','%'.$request->input('cari').'%')->orWhereDate('created_at',$request->input('cari'))); return view('pages.history',['attempts'=>$query->take(20)->get()]); }
-    public function teacher() { return view('pages.teacher',['attempts'=>QuizAttempt::latest()->get(),'students'=>QuizAttempt::distinct('student_name')->count('student_name'),'average'=>round(QuizAttempt::avg('score') ?? 0),'feedbackCount'=>Feedback::count()]); }
-    public function feedback() { return view('pages.feedback',['count'=>Feedback::count()]); }
-    public function feedbackReport()
+    public function teacher() { return view('pages.teacher',['attempts'=>QuizAttempt::latest()->get(),'students'=>QuizAttempt::distinct('student_name')->count('student_name'),'average'=>round(QuizAttempt::avg('score') ?? 0),'feedbackCount'=>Feedback::whereNotNull('sus_score')->count()]); }
+    public function feedback(Request $request)
     {
-        $feedbacks = Feedback::latest()->get();
-        $ratings = [
-            'Kemudahan penggunaan' => 'ease_rating',
-            'Kenyamanan tampilan' => 'visual_rating',
-            'Pemahaman materi' => 'usefulness_rating',
-            'Manfaat rekomendasi AI' => 'comprehension_rating',
-            'Keinginan menggunakan kembali' => 'reuse_rating',
-        ];
-        $averages = collect($ratings)->mapWithKeys(fn ($column) => [$column => round($feedbacks->avg($column) ?? 0, 2)]);
-        $overallAverage = $feedbacks->isEmpty() ? 0 : round($feedbacks->avg(fn ($feedback) => collect($ratings)->avg(fn ($column) => $feedback->{$column})) ?? 0, 2);
+        $token = $request->session()->get('feedback_submission_token');
+        if (!$token) {
+            $token = (string) Str::uuid();
+            $request->session()->put('feedback_submission_token', $token);
+        }
+
+        return view('pages.feedback', [
+            'count' => Feedback::whereNotNull('sus_score')->count(),
+            'submissionToken' => $token,
+        ]);
+    }
+    public function feedbackReport(Request $request)
+    {
+        $validSorts = ['date', 'name', 'score'];
+        $sort = in_array($request->query('sort'), $validSorts, true) ? $request->query('sort') : 'date';
+        $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+        $query = Feedback::whereNotNull('sus_score');
+
+        if ($search = mb_substr(trim((string) $request->query('q', '')), 0, 100)) {
+            $query->where(function ($builder) use ($search) {
+                $builder->where('respondent_name', 'like', "%{$search}%")
+                    ->orWhere('feature_suggestions', 'like', "%{$search}%")
+                    ->orWhere('other_suggestions', 'like', "%{$search}%")
+                    ->orWhere('usage_obstacles', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->query('band') === 'low') $query->where('sus_score', '<', 50);
+        if ($request->query('band') === 'mid') $query->whereBetween('sus_score', [50, 67]);
+        if ($request->query('band') === 'high') $query->where('sus_score', '>', 67);
+
+        $orderColumn = match ($sort) {
+            'name' => 'respondent_name',
+            'score' => 'sus_score',
+            default => 'created_at',
+        };
+        $feedbacks = $query->orderBy($orderColumn, $direction)->paginate(15)->withQueryString();
+        $completed = Feedback::whereNotNull('sus_score');
 
         return view('pages.feedback-report', [
             'feedbacks' => $feedbacks,
-            'ratings' => $ratings,
-            'averages' => $averages,
-            'overallAverage' => $overallAverage,
-            'studentCount' => $feedbacks->where('role', 'Siswa')->count(),
-            'teacherCount' => $feedbacks->where('role', 'Guru')->count(),
+            'respondentCount' => (clone $completed)->count(),
+            'averageSus' => round((clone $completed)->avg('sus_score') ?? 0, 1),
+            'highSusCount' => (clone $completed)->where('sus_score', '>', 67)->count(),
+            'filteredCount' => $feedbacks->total(),
+            'sort' => $sort,
+            'direction' => $direction,
         ]);
     }
-    public function submitFeedback(Request $request) { $data=$request->validate(['nama'=>['required','string','min:2','max:80'],'peran'=>['required','in:Siswa,Guru'],'kemudahan'=>['required','integer','between:1,5'],'visual'=>['required','integer','between:1,5'],'pemahaman'=>['required','integer','between:1,5'],'rekomendasi'=>['required','integer','between:1,5'],'ingin_kembali'=>['required','integer','between:1,5'],'komentar'=>['nullable','string','max:1000']]); Feedback::create(['respondent_name'=>$data['nama'],'role'=>$data['peran'],'ease_rating'=>$data['kemudahan'],'visual_rating'=>$data['visual'],'usefulness_rating'=>$data['pemahaman'],'comprehension_rating'=>$data['rekomendasi'],'reuse_rating'=>$data['ingin_kembali'],'comments'=>$data['komentar'] ?? null]); return redirect()->route('feedback')->with('success','Terima kasih! Umpan balikmu sudah tersimpan.'); }
+
+    public function submitFeedback(Request $request, SusScoreCalculator $calculator)
+    {
+        $rules = [
+            'submission_token' => ['required', 'uuid'],
+            'nama' => ['required', 'string', 'min:2', 'max:80'],
+            'usia' => ['required', 'integer', 'between:1,120'],
+            'jenis_kelamin' => ['required', 'in:Laki-laki,Perempuan,Memilih tidak menjawab'],
+            'pengalaman_digital' => ['required', 'in:ya,tidak'],
+            'pengalaman_login' => ['required', 'in:ya,tidak'],
+            'pengalaman_navigasi' => ['required', 'in:ya,tidak'],
+            'pengalaman_fitur' => ['required', 'in:ya,tidak'],
+            'pengalaman_aktivitas' => ['required', 'in:ya,tidak'],
+            'kendala' => ['nullable', 'string', 'max:3000'],
+            'saran_fitur' => ['nullable', 'string', 'max:3000'],
+            'masukan_lain' => ['nullable', 'string', 'max:3000'],
+        ];
+        for ($question = 1; $question <= 10; $question++) {
+            $rules["sus_{$question}"] = ['required', 'integer', 'between:1,5'];
+        }
+
+        $data = $request->validate($rules);
+        $token = $request->session()->get('feedback_submission_token');
+        if (!$token || !hash_equals($token, $data['submission_token'])) {
+            return redirect()->route('feedback')->with('error', 'Formulir ini sudah dikirim atau kedaluwarsa. Buka formulir baru untuk mengirim umpan balik.');
+        }
+        if (Feedback::where('submission_token', $token)->exists()) {
+            $request->session()->forget('feedback_submission_token');
+            return redirect()->route('feedback')->with('success', 'Umpan balik ini sudah tersimpan. Terima kasih!');
+        }
+
+        $answers = [];
+        for ($question = 1; $question <= 10; $question++) {
+            $answers[$question] = (int) $data["sus_{$question}"];
+        }
+        $susScore = $calculator->calculate($answers);
+        $experience = [
+            'login' => $data['pengalaman_login'] === 'ya',
+            'navigation' => $data['pengalaman_navigasi'] === 'ya',
+            'features' => $data['pengalaman_fitur'] === 'ya',
+            'activity' => $data['pengalaman_aktivitas'] === 'ya',
+        ];
+
+        try {
+            Feedback::create([
+                'respondent_name' => trim($data['nama']),
+                'role' => 'Responden',
+                // Keep legacy, non-null columns populated while older records remain compatible.
+                'ease_rating' => $answers[3],
+                'visual_rating' => $answers[5],
+                'usefulness_rating' => $answers[1],
+                'comprehension_rating' => $answers[7],
+                'reuse_rating' => $answers[9],
+                'comments' => $data['masukan_lain'] ?? null,
+                'age' => $data['usia'],
+                'gender' => $data['jenis_kelamin'],
+                'used_digital_learning' => $data['pengalaman_digital'] === 'ya',
+                'experience_answers' => $experience,
+                'sus_answers' => $answers,
+                'sus_score' => $susScore,
+                'usage_obstacles' => $data['kendala'] ?? null,
+                'feature_suggestions' => $data['saran_fitur'] ?? null,
+                'other_suggestions' => $data['masukan_lain'] ?? null,
+                'submission_token' => $token,
+            ]);
+        } catch (QueryException $exception) {
+            if (!Feedback::where('submission_token', $token)->exists()) throw $exception;
+            Log::info('Pengiriman umpan balik duplikat diabaikan.', ['submission_token' => $token]);
+        }
+
+        $request->session()->forget('feedback_submission_token');
+        return redirect()->route('feedback')->with('success', "Terima kasih! Umpan balik tersimpan. Skor SUS kamu: {$susScore}/100.");
+    }
 }
