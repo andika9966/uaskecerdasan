@@ -1,7 +1,7 @@
 <?php
 namespace Database\Seeders;
 
-use App\Models\{Feedback,Material,Question};
+use App\Models\{Material,Question};
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -46,11 +46,5 @@ class DatabaseSeeder extends Seeder
             $number++;
         }
 
-        if (Feedback::count() === 0) for ($i=1; $i<=10; $i++) Feedback::create([
-            'respondent_name'=>'Responden Demo '.$i,'role'=>$i<=8?'Siswa':'Guru',
-            'ease_rating'=>[4,5,4,4,5,3,4,5,4,5][$i-1], 'visual_rating'=>[5,4,4,5,4,4,5,4,4,5][$i-1],
-            'usefulness_rating'=>[4,5,5,4,4,4,5,5,4,5][$i-1], 'comprehension_rating'=>[4,5,4,4,5,3,4,5,4,5][$i-1],
-            'reuse_rating'=>[5,4,5,4,5,4,4,5,4,5][$i-1], 'comments'=>'Data contoh untuk demonstrasi uji usability.'
-        ]);
     }
 }
