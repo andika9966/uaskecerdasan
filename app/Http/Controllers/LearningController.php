@@ -117,8 +117,30 @@ class LearningController extends Controller
         $request->session()->forget(['quiz_order','quiz_started','quiz_name','quiz_answers','quiz_question_started_at']);
         return redirect()->route('hasil');
     }
-    public function result(Request $request) { $attempt=QuizAttempt::find($request->session()->get('latest_attempt_id')); return view('pages.result',['attempt'=>$attempt]); }
-    public function recommendations(Request $request) { $attempt=QuizAttempt::find($request->session()->get('latest_attempt_id')); $level=match($attempt?->prediction_category){'TINGGI'=>'lanjutan','SEDANG'=>'sedang','RENDAH'=>'dasar',default=>'dasar'}; $materials=Material::where('level',$level)->get(); $weakest=collect($attempt?->topic_scores ?? [])->sort()->keys()->first(); $focusSlug=match($weakest){'Mengenali Phishing'=>'mengenali-phishing','Kata Sandi Aman'=>'kata-sandi-aman','Privasi Digital'=>'privasi-perilaku-aman',default=>'mengenali-phishing'}; return view('pages.recommendations',['attempt'=>$attempt,'materials'=>$materials,'level'=>$level,'focusMaterial'=>Material::where('slug',$focusSlug)->first()]); }
+    public function result(Request $request)
+    {
+        $studentName = $request->session()->get('student_name');
+        $studentClass = $request->session()->get('student_class');
+        $attempts = QuizAttempt::where('student_name', $studentName)
+            ->where('student_class', $studentClass)
+            ->latest()
+            ->get();
+        $materials = Material::whereIn('slug', ['kata-sandi-aman', 'mengenali-phishing', 'privasi-perilaku-aman'])
+            ->orderByRaw("CASE slug WHEN 'kata-sandi-aman' THEN 1 WHEN 'mengenali-phishing' THEN 2 WHEN 'privasi-perilaku-aman' THEN 3 ELSE 4 END")
+            ->get();
+        $completedMaterialIds = StudentMaterialProgress::where('student_name', $studentName)
+            ->where('student_class', $studentClass)
+            ->whereNotNull('completed_at')
+            ->pluck('material_id');
+
+        return view('pages.result', [
+            'attempt' => $attempts->first(),
+            'attempts' => $attempts,
+            'materials' => $materials,
+            'completedMaterialIds' => $completedMaterialIds,
+        ]);
+    }
+    public function recommendations(Request $request) { $attempt=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest()->first(); $level=match($attempt?->prediction_category){'TINGGI'=>'lanjutan','SEDANG'=>'sedang','RENDAH'=>'dasar',default=>'dasar'}; $materials=Material::where('level',$level)->get(); $weakest=collect($attempt?->topic_scores ?? [])->sort()->keys()->first(); $focusSlug=match($weakest){'Mengenali Phishing'=>'mengenali-phishing','Kata Sandi Aman'=>'kata-sandi-aman','Privasi Digital'=>'privasi-perilaku-aman',default=>'mengenali-phishing'}; return view('pages.recommendations',['attempt'=>$attempt,'materials'=>$materials,'level'=>$level,'focusMaterial'=>Material::where('slug',$focusSlug)->first()]); }
     public function history(Request $request) { $query=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest(); if ($request->filled('level') && in_array($request->input('level'),['RENDAH','SEDANG','TINGGI'],true)) $query->where('prediction_category',$request->input('level')); if ($request->filled('cari')) $query->where(fn($q)=>$q->where('student_name','like','%'.$request->input('cari').'%')->orWhere('prediction_category','like','%'.$request->input('cari').'%')->orWhereDate('created_at',$request->input('cari'))); return view('pages.history',['attempts'=>$query->take(20)->get()]); }
     public function teacher(Request $request)
     {
