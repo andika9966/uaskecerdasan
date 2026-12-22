@@ -140,7 +140,38 @@ class LearningController extends Controller
             'completedMaterialIds' => $completedMaterialIds,
         ]);
     }
-    public function recommendations(Request $request) { $attempt=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest()->first(); $level=match($attempt?->prediction_category){'TINGGI'=>'lanjutan','SEDANG'=>'sedang','RENDAH'=>'dasar',default=>'dasar'}; $materials=Material::where('level',$level)->get(); $weakest=collect($attempt?->topic_scores ?? [])->sort()->keys()->first(); $focusSlug=match($weakest){'Mengenali Phishing'=>'mengenali-phishing','Kata Sandi Aman'=>'kata-sandi-aman','Privasi Digital'=>'privasi-perilaku-aman',default=>'mengenali-phishing'}; return view('pages.recommendations',['attempt'=>$attempt,'materials'=>$materials,'level'=>$level,'focusMaterial'=>Material::where('slug',$focusSlug)->first()]); }
+    public function recommendations(Request $request)
+    {
+        $attempt = QuizAttempt::where('student_name', $request->session()->get('student_name'))
+            ->where('student_class', $request->session()->get('student_class'))
+            ->latest()
+            ->first();
+
+        $level = match ($attempt?->prediction_category) {
+            'TINGGI' => 'lanjutan',
+            'SEDANG' => 'sedang',
+            default => 'dasar',
+        };
+
+        $topicSlugs = [
+            'Kata Sandi Aman' => 'kata-sandi-aman',
+            'Mengenali Phishing' => 'mengenali-phishing',
+            'Privasi Digital' => 'privasi-perilaku-aman',
+        ];
+        $topicScores = collect($attempt?->topic_scores ?? []);
+        $weakestTopic = $topicScores->isNotEmpty() ? $topicScores->sort()->keys()->first() : null;
+        $focusSlug = $topicSlugs[$weakestTopic] ?? 'mengenali-phishing';
+        $focusMaterial = Material::where('slug', $focusSlug)->first();
+
+        return view('pages.recommendations', [
+            'attempt' => $attempt,
+            'materials' => Material::where('level', $level)->get(),
+            'level' => $level,
+            'focusMaterial' => $focusMaterial,
+            'weakestTopic' => $weakestTopic ?? $focusMaterial?->title ?? 'Mengenali Phishing',
+            'weakestScore' => $weakestTopic ? $topicScores->get($weakestTopic) : null,
+        ]);
+    }
     public function history(Request $request) { $query=QuizAttempt::where('student_name',$request->session()->get('student_name'))->where('student_class',$request->session()->get('student_class'))->latest(); if ($request->filled('level') && in_array($request->input('level'),['RENDAH','SEDANG','TINGGI'],true)) $query->where('prediction_category',$request->input('level')); if ($request->filled('cari')) $query->where(fn($q)=>$q->where('student_name','like','%'.$request->input('cari').'%')->orWhere('prediction_category','like','%'.$request->input('cari').'%')->orWhereDate('created_at',$request->input('cari'))); return view('pages.history',['attempts'=>$query->take(20)->get()]); }
     public function teacher(Request $request)
     {
